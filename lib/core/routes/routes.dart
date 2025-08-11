@@ -4,17 +4,18 @@ import 'package:bloc_demo_project/feature/login/presentation/bloc/login_bloc.dar
 import 'package:bloc_demo_project/feature/login/presentation/screen/login_screenn.dart';
 import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart'
     show ProductListLocal;
-import 'package:bloc_demo_project/feature/products/presentation/bloc/products_bloc.dart'
-    show ProductsBloc;
+import 'package:bloc_demo_project/feature/products/presentation/bloc/product_detail_bloc/product_detail_bloc.dart'
+    show ProductDetailBloc;
+import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/products_list_bloc.dart'
+    show ProductsListBloc;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../feature/splash/presentation/screen/splash_screen.dart';
 // Product screens
-import '../../feature/products/presentation/screen/product_list_screen.dart';
-import '../../feature/products/presentation/screen/product_detail_screen.dart';
-import '../../feature/products/presentation/screen/product_create_screen.dart';
-import '../../feature/products/presentation/screen/product_edit_screen.dart';
+import '../../feature/products/presentation/screen/product_listing/product_list_screen.dart';
+import '../../feature/products/presentation/screen/product_detail/product_detail_screen.dart';
+import '../../feature/products/presentation/screen/product_create_edit/product_create_screen.dart';
 // User screens
 import '../../feature/users/presentation/screen/user_list_screen.dart';
 import '../../feature/users/presentation/screen/user_detail_screen.dart';
@@ -48,75 +49,67 @@ class AppRouter {
               child: const LoginScreen(),
             ),
       ),
-      ShellRoute(
-        builder: (context, state, child) {
-          return BlocProvider(
-            create: (_) => getIt<ProductsBloc>(),
-            child: child,
-          );
-        },
-        routes: [
-          GoRoute(
-            path: RoutePaths.productList,
-            name: RouteNames.productList,
-            builder: (context, state) {
-              final user = state.extra as User;
-              return ProductListScreen(user: user);
-            },
-          ),
-          GoRoute(
-            path: RoutePaths.productDetail,
-            name: RouteNames.productDetail,
-            builder: (context, state) {
-              final product = state.extra as ProductListLocal;
-              return ProductDetailScreen(productDetail: product);
-            },
-          ),
-        ],
-      ),
+      // ShellRoute(
+      //   builder: (context, state, child) {
+      //     return BlocProvider(
+      //       create: (_) => getIt<ProductsBloc>(),
+      //       child: child,
+      //     );
+      //   },
+      //   routes: [
+      //     GoRoute(
+      //       path: RoutePaths.productList,
+      //       name: RouteNames.productList,
+      //       builder: (context, state) {
+      //         final user = state.extra as User;
+      //         return ProductListScreen(user: user);
+      //       },
+      //     ),
+      //     GoRoute(
+      //       path: RoutePaths.productDetail,
+      //       name: RouteNames.productDetail,
+      //       builder: (context, state) {
+      //         final product = state.extra as ProductListLocal;
+      //         return ProductDetailScreen(product: product);
+      //       },
+      //     ),
+      //   ],
+      // ),
       // Product routes
-      // GoRoute(
-      //   path: RoutePaths.productList,
-      //   name: RouteNames.productList,
-      //   builder: (context, state) {
-      //     if (state.extra != null && state.extra is User) {
-      //       final user = state.extra as User;
-      //       return BlocProvider(
-      //         create: (_) => getIt<ProductsBloc>(),
-      //         child: ProductListScreen(user: user),
-      //       );
-      //     }
-      //     return _errorBuilder(context, state);
-      //   },
-      // ),
-      // GoRoute(
-      //   path: RoutePaths.productDetail,
-      //   name: RouteNames.productDetail,
-      //   builder: (context, state) {
-      //     if (state.extra != null && state.extra is ProductListLocal) {
-      //       final extra = state.extra as ProductListLocal;
-      //       return BlocProvider.value(
-      //         value: BlocProvider.of<ProductsBloc>(context),
-      //         child: ProductDetailScreen(productDetail: extra),
-      //       );
-      //       // return BlocProvider.value(
-      //       //   value: getIt<ProductsBloc>(),
-      //       //   child: ProductDetailScreen(productDetail: extra),
-      //       // );
-      //     }
-      //     return _errorBuilder(context, state);
-      //   },
-      // ),
+      GoRoute(
+        path: RoutePaths.productList,
+        name: RouteNames.productList,
+        builder: (context, state) {
+          if (state.extra != null && state.extra is User) {
+            final user = state.extra as User;
+            return BlocProvider(
+              create: (_) => getIt<ProductsListBloc>(),
+              child: ProductListScreen(user: user),
+            );
+          }
+          return _errorBuilder(context, state);
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.productDetail,
+        name: RouteNames.productDetail,
+        builder: (context, state) {
+          if (state.extra != null && state.extra is ProductListLocal) {
+            final extra = state.extra as ProductListLocal;
+            return BlocProvider(
+              create: (_) => getIt<ProductDetailBloc>(),
+              child: ProductDetailScreen(product: extra),
+            );
+          }
+          return _errorBuilder(context, state);
+        },
+      ),
       GoRoute(
         path: RoutePaths.productCreate,
         name: RouteNames.productCreate,
-        builder: (context, state) => const ProductCreateScreen(),
+        builder: (context, state) => const ProductCreateEditScreen(),
       ),
-      GoRoute(
-        path: RoutePaths.productEdit,
-        name: RouteNames.productEdit,
-        builder: (context, state) => const ProductEditScreen(),
-      ),
+
       // User routes
       GoRoute(
         path: RoutePaths.userList,

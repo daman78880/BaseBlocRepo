@@ -106,9 +106,12 @@ class _LoginScreenState extends State<LoginScreen> {
             if (state is LoginSuccess) {
               // context.goNamed(RouteNames.productList);
               context.pushNamed(RouteNames.productList, extra: state.user);
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text("Login Success")));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text("Login Success"),
+                  duration: Duration(milliseconds: 500),
+                ),
+              );
             }
           },
           builder: (BuildContext context, Object? state) {

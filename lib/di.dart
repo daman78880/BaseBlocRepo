@@ -16,8 +16,10 @@ import 'package:bloc_demo_project/feature/products/domain/repositories/product_r
     show ProductsRepository;
 import 'package:bloc_demo_project/feature/products/domain/use_cases/product_use_cases.dart'
     show ProductsUseCase;
-import 'package:bloc_demo_project/feature/products/presentation/bloc/products_bloc.dart'
-    show ProductsBloc;
+import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/products_list_bloc.dart'
+    show ProductsListBloc;
+import 'package:bloc_demo_project/feature/products/presentation/bloc/product_detail_bloc/product_detail_bloc.dart'
+    show ProductDetailBloc;
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -114,9 +116,9 @@ void _initProducts() {
 
   // Bloc
   getIt.registerFactory(
-    () => ProductsBloc(productsUseCase: getIt<ProductsUseCase>()),
+    () => ProductsListBloc(productsUseCase: getIt<ProductsUseCase>()),
   );
-  //  getIt.registerLazySingleton(
-  //   () => ProductsBloc(productsUseCase: getIt<ProductsUseCase>()),
-  // );
+  getIt.registerFactory(
+    () => ProductDetailBloc(productsUseCase: getIt<ProductsUseCase>()),
+  );
 }

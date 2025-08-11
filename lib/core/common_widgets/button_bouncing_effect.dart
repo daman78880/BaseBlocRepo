@@ -21,8 +21,48 @@ class ButtonBouncingEffect extends StatefulWidget {
 class _ButtonBouncingEffectState extends State<ButtonBouncingEffect> {
   double _scale = 1.0;
 
+  void _onTapDown(TapDownDetails details) {
+    setState(() => _scale = 0.95);
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    setState(() => _scale = 1.0);
+  }
+
+  void _onTapCancel() {
+    setState(() => _scale = 1.0);
+  }
+
+  void _onDoubleTap() {
+    setState(() => _scale = 1.0);
+    widget.onTap?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
+    return GestureDetector(
+      onDoubleTap: _onDoubleTap,
+      child: AnimatedScale(
+        scale: _scale,
+        duration: const Duration(milliseconds: 150),
+        child: Material(
+          color: Colors.transparent, // Keep ripple visible over background
+          child: InkWell(
+            hoverColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            splashColor: Colors.transparent,
+            focusColor: Colors.transparent,
+            onTap: widget.onTap,
+            onTapDown: _onTapDown,
+            onTapUp: _onTapUp,
+            onTapCancel: _onTapCancel,
+
+            borderRadius: BorderRadius.circular(100), // If circular
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
     return GestureDetector(
       onTapDown: (_) => setState(() => _scale = 0.95),
       onTapUp: (_) async {
