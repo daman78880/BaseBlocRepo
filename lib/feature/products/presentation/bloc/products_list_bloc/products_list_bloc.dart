@@ -7,15 +7,15 @@ import 'package:bloc_demo_project/feature/products/domain/use_cases/product_use_
 import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/event/products_list_event.dart';
 import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/state/products_list_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/constants/common_enums.dart' show ListGetType;
+import '../../../../../core/constants/common_enums.dart'
+    show ListGetType, LoadingStatus;
 
 class ProductsListBloc extends Bloc<ProductsListEvent, ProductsListState> {
   final ProductsUseCase _productsUseCase;
-  
+
   ProductsListBloc({required ProductsUseCase productsUseCase})
-      : _productsUseCase = productsUseCase,
-        super(const ProductsListState.initial()) {
-    
+    : _productsUseCase = productsUseCase,
+      super(const ProductsListState.initial()) {
     on<ProductsListEvent>((event, emit) async {
       await event.when(
         initial: () async => emit(const ProductsListState.initial()),
@@ -43,88 +43,118 @@ class ProductsListBloc extends Bloc<ProductsListEvent, ProductsListState> {
     Emitter<ProductsListState> emit,
     ListGetType listGetState,
   ) async {
-    List<ProductListLocal> currentList = state.maybeWhen(
-      success: (products, _, maxReached) => products,
-      orElse: () => [],
-    );
-    
-    bool maxReached = state.maybeWhen(
-      success: (products, _, maxReached) => maxReached,
-      orElse: () => false,
-    );
-
-    if (listGetState == ListGetType.isFromPagination) {
-      emit(ProductsListState.loadingMore(isLoadingMore: true));
+    late ProductsListSuccess currentState;
+    if (state is ProductsListSuccess) {
+      currentState = state as ProductsListSuccess;
     } else {
-      emit(ProductsListState.loading(isLoading: true));
+      currentState = ProductsListSuccess(
+        status: LoadingStatus.initial,
+        products: [],
+        currentPage: 0,
+        hasReachedMax: false,
+        listGetState: listGetState,
+      );
     }
 
+    if (listGetState == ListGetType.isFromPagination) {
+      emit(currentState.copyWith(status: LoadingStatus.loadingMore));
+    } else {
+      emit(currentState.copyWith(status: LoadingStatus.loading));
+    }
+    // await Future.delayed(const Duration(seconds: 1));
     final products = await _productsUseCase.getProductsList(
-      queryParams: {"limit": 15, "offset": currentList.length},
+      queryParams: {"limit": 15, "offset": currentState.products.length},
       pathParams: '',
     );
-
-    if (listGetState == ListGetType.isFromPagination) {
-      emit(ProductsListState.loadingMore(isLoadingMore: false));
-    } else {
-      emit(ProductsListState.loading(isLoading: false));
-    }
-
+    // await Future.delayed(const Duration(seconds: 1));
+    // emit(ProductsListState.failure(error: 'Testing'));
+    // return;
     final result = products.fold(
-      (failure) => ProductsListState.failure(error: failure.message),
+      (failure) {
+        if (listGetState == ListGetType.isFromPagination) {
+          return ProductsListState.success(
+            products: currentState.products,
+            listGetState: listGetState,
+            hasReachedMax: currentState.hasReachedMax,
+            status: LoadingStatus.failure,
+            currentPage: currentState.currentPage,
+            paginationErrorMsg: failure.message,
+          );
+        } else {
+          return ProductsListState.failure(error: failure.message);
+        }
+      },
       (newItems) {
         if (newItems.isEmpty) {
-          maxReached = true;
+          currentState = currentState.copyWith(hasReachedMax: true);
         } else {
-          maxReached = false;
+          currentState = currentState.copyWith(hasReachedMax: false);
         }
-        final merged = [...currentList, ...newItems];
+        final merged = [...currentState.products, ...newItems];
+        if (currentState.products.length >= 15 && false) {
+          return ProductsListState.success(
+            products: currentState.products,
+            listGetState: listGetState,
+            hasReachedMax: currentState.hasReachedMax,
+            status: LoadingStatus.failure,
+            currentPage: currentState.currentPage,
+            paginationErrorMsg: 'Testing',
+          );
+        }
         return ProductsListState.success(
           products: merged,
           listGetState: listGetState,
-          maxReached: maxReached,
+          hasReachedMax: currentState.hasReachedMax,
+          status: LoadingStatus.success,
+          currentPage: currentState.currentPage,
         );
       },
     );
-
+    await Future.delayed(const Duration(seconds: 1));
     emit(result);
   }
 
   _selectProduct(Emitter<ProductsListState> emit, int index) async {
     log('selectProduct: $index');
-    
+
     final currentState = state;
     if (currentState is! ProductsListSuccess) {
-      log('Cannot select product: Current state is ${currentState.runtimeType}, expected ProductsListSuccess');
+      log(
+        'Cannot select product: Current state is ${currentState.runtimeType}, expected ProductsListSuccess',
+      );
       return;
     }
-    
+
     if (currentState.products.isEmpty) {
       log('Cannot select product: Products list is empty');
       return;
     }
-    
+
     if (index < 0 || index >= currentState.products.length) {
-      log('Cannot select product: Index $index is out of bounds for list of length ${currentState.products.length}');
+      log(
+        'Cannot select product: Index $index is out of bounds for list of length ${currentState.products.length}',
+      );
       return;
     }
-    
+
     List<ProductListLocal> products = currentState.products;
-    bool maxReached = currentState.maxReached;
+    bool hasReachedMax = currentState.hasReachedMax;
     ListGetType listGetState = currentState.listGetState;
-    
+
     List<ProductListLocal> updatedProducts = List.from(products);
     updatedProducts[index] = updatedProducts[index].copyWith(
       isSelected: !(updatedProducts[index].isSelected),
     );
-    
+
     log('Successfully updated product at index $index');
-    
+
     emit(
       ProductsListState.success(
         products: updatedProducts,
         listGetState: listGetState,
-        maxReached: maxReached,
+        hasReachedMax: hasReachedMax,
+        status: currentState.status,
+        currentPage: currentState.currentPage,
       ),
     );
   }

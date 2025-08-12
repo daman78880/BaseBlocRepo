@@ -300,12 +300,12 @@ $ProductDetailSuccessCopyWith<ProductDetailSuccess> get copyWith => _$ProductDet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailSuccess&&const DeepCollectionEquality().equals(other.product, product));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailSuccess&&(identical(other.product, product) || other.product == product));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(product));
+int get hashCode => Object.hash(runtimeType,product);
 
 @override
 String toString() {
@@ -324,7 +324,7 @@ $Res call({
 });
 
 
-
+$ProductListLocalCopyWith<$Res> get product;
 
 }
 /// @nodoc
@@ -337,14 +337,23 @@ class _$ProductDetailSuccessCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetailState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? product = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? product = null,}) {
   return _then(ProductDetailSuccess(
-product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
+product: null == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
 as ProductListLocal,
   ));
 }
 
-
+/// Create a copy of ProductDetailState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProductListLocalCopyWith<$Res> get product {
+  
+  return $ProductListLocalCopyWith<$Res>(_self.product, (value) {
+    return _then(_self.copyWith(product: value));
+  });
+}
 }
 
 /// @nodoc

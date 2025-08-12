@@ -1,7 +1,9 @@
+import 'dart:async' show Timer;
+
 import 'package:bloc_demo_project/core/common_widgets/button_bouncing_effect.dart'
     show ButtonBouncingEffect;
 import 'package:bloc_demo_project/core/constants/common_enums.dart'
-    show ListGetType;
+    show ListGetType, LoadingStatus;
 import 'package:bloc_demo_project/core/routes/routes.dart' show RouteNames;
 import 'package:bloc_demo_project/feature/login/domain/entities/user.dart'
     show User;
@@ -12,6 +14,8 @@ import 'package:bloc_demo_project/feature/products/presentation/bloc/products_li
 import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/state/products_list_state.dart';
 import 'package:bloc_demo_project/feature/products/presentation/screen/product_listing/widgets/list_item.dart'
     show ListItem;
+import 'package:bloc_demo_project/feature/products/presentation/screen/product_listing/widgets/retry_widget.dart'
+    show RetryWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,33 +32,63 @@ class ProductListScreen extends StatefulWidget {
 
 class _ProductListScreenState extends State<ProductListScreen> {
   final ScrollController _scrollController = ScrollController();
-  bool _isLoadingMore = false;
   bool _isFetching = false;
-  bool _isMaxReached = false;
-
+  Timer? _fetchTimer;
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
   }
 
-  void _onScroll() {
-    if (_isFetching || _isLoadingMore || _isMaxReached) return;
-
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - 200) {
-      _isFetching = true;
-      context.read<ProductsListBloc>().add(
-        ProductsListEvent.getList(listGetState: ListGetType.isFromPagination),
+  void _onScroll({bool isFromClick = false}) {
+    try {
+      final currentState = context.read<ProductsListBloc>().state;
+      final isMaxReached = currentState.maybeWhen(
+        success:
+            (
+              products,
+              listGetState,
+              status,
+              currentPage,
+              hasReachedMax,
+              paginationErrorMsg,
+            ) => hasReachedMax,
+        orElse: () => false,
       );
-      Future.delayed(const Duration(milliseconds: 300), () {
-        _isFetching = false;
-      });
+
+      final isLoadingMore = currentState.maybeWhen(
+        success:
+            (
+              products,
+              listGetState,
+              status,
+              currentPage,
+              hasReachedMax,
+              paginationErrorMsg,
+            ) => status == LoadingStatus.loadingMore,
+        orElse: () => false,
+      );
+      if (_isFetching || isLoadingMore || isMaxReached) return;
+      if (_scrollController.position.pixels >=
+              _scrollController.position.maxScrollExtent - 200 ||
+          isFromClick) {
+        _isFetching = true;
+        context.read<ProductsListBloc>().add(
+          ProductsListEvent.getList(listGetState: ListGetType.isFromPagination),
+        );
+        _fetchTimer?.cancel();
+        _fetchTimer = Timer(const Duration(milliseconds: 300), () {
+          _isFetching = false;
+        });
+      }
+    } catch (e) {
+      print('Error: $e');
     }
   }
 
   @override
   void dispose() {
+    _fetchTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
@@ -72,123 +106,130 @@ class _ProductListScreenState extends State<ProductListScreen> {
           style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        actions: [
-          ButtonBouncingEffect(
-            onTap: () => context.pushNamed(RouteNames.productCreate),
-            child: Container(
-              padding: EdgeInsets.only(right: 16.w),
-              child: CircleAvatar(
-                radius: 18.w, // controls size
-                backgroundColor: colorScheme.primary,
-                child: Icon(
-                  Icons.add,
-                  size: 25.w,
-                  color: theme.colorScheme.onPrimary,
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
       body: Column(
         children: [
           Expanded(
             child: BlocConsumer<ProductsListBloc, ProductsListState>(
-              listener: (context, state) {
-                state.whenOrNull(
-                  loading: (isLoading) {
-                    if (isLoading) {
-                      context.loaderOverlay.show();
-                    } else {
-                      context.loaderOverlay.hide();
-                    }
-                  },
-                  loadingMore: (isLoadingMore) {
-                    _isLoadingMore = isLoadingMore;
-                  },
-                  success: (products, listGetType, maxReached) {
-                    _isMaxReached = maxReached;
-                    if (listGetType == ListGetType.isFromPagination) {
-                      _isLoadingMore = false;
-                    }
-                  },
-                  failure: (_) {
-                    _isLoadingMore = false;
-                  },
-                );
+              listener: (context, state) {},
+              buildWhen: (previous, current) {
+                // Only rebuild if we're not in a loading state
+                // return current is ProductsListSuccess ||
+                //     current is ProductsListInitial ||
+                //     current is ProductsListFailure;
+                return true;
               },
               builder: (context, state) {
-                return state.when(
-                  initial:
-                      () => const Center(child: CircularProgressIndicator()),
-                  loading:
-                      (isLoading) =>
-                          const Center(child: CircularProgressIndicator()),
-                  loadingMore:
-                      (isLoadingMore) =>
-                          const Center(child: CircularProgressIndicator()),
-                  success: (products, listGetType, maxReached) {
-                    _isMaxReached = maxReached;
-                    print('========== products: ${products.length}');
-                    if (products.isEmpty) {
-                      return const Center(child: Text("No products found"));
-                    }
-                    return ListView.separated(
-                      controller: _scrollController,
-                      padding: const EdgeInsets.all(16),
-                      itemCount: products.length + (_isLoadingMore ? 1 : 0),
-                      separatorBuilder: (_, __) => const SizedBox(height: 16),
-                      itemBuilder: (context, index) {
-                        if (_isLoadingMore && index == products.length) {
-                          return const Center(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                              child: CircularProgressIndicator(),
-                            ),
-                          );
-                        }
-
-                        final product = products[index];
-                        return ListItem(
-                          onClickOnSelection: () {
+                return state.maybeWhen(
+                  success: (
+                    products,
+                    listGetState,
+                    status,
+                    currentPage,
+                    hasReachedMax,
+                    paginationErrorMsg,
+                  ) {
+                    if (state is ProductsListSuccess) {
+                      final products = state.products;
+                      if (state.status == LoadingStatus.loading) {
+                        return Center(child: Text("Loading products..."));
+                      } else {
+                        bool needToAddExtraIndex =
+                            ((state.status == LoadingStatus.loadingMore) ||
+                                state.status == LoadingStatus.failure);
+                        return RefreshIndicator(
+                          onRefresh: () async {
                             context.read<ProductsListBloc>().add(
-                              ProductsListEvent.selectProduct(index: index),
+                              ProductsListEvent.getList(
+                                listGetState: ListGetType.isFromStart,
+                              ),
                             );
                           },
-                          onClickViewDetail: () {
-                            context.pushNamed(
-                              RouteNames.productDetail,
-                              extra: product,
-                            );
-                          },
-                          index: index,
-                          product: product,
-                          textTheme: textTheme,
-                          colorScheme: colorScheme,
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: ListView.separated(
+                                  shrinkWrap: true,
+                                  key: const PageStorageKey('products_list'),
+                                  controller: _scrollController,
+                                  padding: EdgeInsets.only(
+                                    left: 16.w,
+                                    right: 16.w,
+                                    top: 16.h,
+                                    bottom: 30.h,
+                                  ),
+                                  itemCount:
+                                      products.length +
+                                      (needToAddExtraIndex ? 1 : 0),
+                                  separatorBuilder:
+                                      (_, __) => const SizedBox(height: 16),
+                                  itemBuilder: (context, index) {
+                                    if (index == products.length) {
+                                      if (state.status ==
+                                          LoadingStatus.loadingMore) {
+                                        return const Center(
+                                          child: Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: 16,
+                                            ),
+                                            child: CircularProgressIndicator(),
+                                          ),
+                                        );
+                                      } else {
+                                        return RetryWidget(
+                                          fromPagination: true,
+                                          error: state.paginationErrorMsg ?? '',
+                                          onRetry: () {
+                                            _onScroll();
+                                          },
+                                        );
+                                      }
+                                    }
+                                    final product = products[index];
+                                    return ListItem(
+                                      onClickOnSelection: () {
+                                        context.read<ProductsListBloc>().add(
+                                          ProductsListEvent.selectProduct(
+                                            index: index,
+                                          ),
+                                        );
+                                      },
+                                      onClickViewDetail: () {
+                                        context.pushNamed(
+                                          RouteNames.productDetail,
+                                          extra: product,
+                                        );
+                                      },
+                                      index: index,
+                                      product: product,
+                                      textTheme: textTheme,
+                                      colorScheme: colorScheme,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                    } else {
+                      return const SizedBox.shrink();
+                    }
+                  },
+                  failure: (error) {
+                    return RetryWidget(
+                      error: error,
+                      onRetry: () {
+                        context.read<ProductsListBloc>().add(
+                          ProductsListEvent.getList(
+                            listGetState: ListGetType.isFromStart,
+                          ),
                         );
                       },
                     );
                   },
-                  failure:
-                      (error) => Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text("Error: $error"),
-                            const SizedBox(height: 16),
-                            ElevatedButton(
-                              onPressed: () {
-                                context.read<ProductsListBloc>().add(
-                                  ProductsListEvent.getList(
-                                    listGetState: ListGetType.isFromStart,
-                                  ),
-                                );
-                              },
-                              child: const Text("Retry"),
-                            ),
-                          ],
-                        ),
-                      ),
+                  initial: () => const SizedBox.shrink(),
+                  orElse: () => const SizedBox.shrink(),
                 );
               },
             ),
@@ -196,7 +237,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () => context.pushNamed(RouteNames.productCreate),
         backgroundColor: colorScheme.primary,
         child: Icon(Icons.add, color: colorScheme.onPrimary),
       ),
