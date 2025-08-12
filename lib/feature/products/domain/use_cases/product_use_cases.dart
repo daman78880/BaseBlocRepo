@@ -1,5 +1,5 @@
 import 'package:bloc_demo_project/core/network/api_result.dart' show Failure;
-import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart'
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
     show ProductListLocal;
 import 'package:fpdart/fpdart.dart' show Either;
 
@@ -20,8 +20,8 @@ class ProductsUseCase {
   }
 
   Future<Either<Failure, ProductListLocal>> getProductDetail({
-    required String pathParams,
+    required int id ,
   }) async {
-    return await productsRepository.getProductDetail(pathParams: pathParams);
+    return await productsRepository.getProductDetail(id: id);
   }
 }

@@ -7,6 +7,8 @@ import 'package:bloc_demo_project/core/constants/common_enums.dart'
 import 'package:bloc_demo_project/core/routes/routes.dart' show RouteNames;
 import 'package:bloc_demo_project/feature/login/domain/entities/user.dart'
     show User;
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
+    show ProductListLocal;
 import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/products_list_bloc.dart'
     show ProductsListBloc;
 import 'package:bloc_demo_project/feature/products/presentation/bloc/products_list_bloc/event/products_list_event.dart'
@@ -34,6 +36,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   final ScrollController _scrollController = ScrollController();
   bool _isFetching = false;
   Timer? _fetchTimer;
+
   @override
   void initState() {
     super.initState();
@@ -43,47 +46,58 @@ class _ProductListScreenState extends State<ProductListScreen> {
   void _onScroll({bool isFromClick = false}) {
     try {
       final currentState = context.read<ProductsListBloc>().state;
-      final isMaxReached = currentState.maybeWhen(
-        success:
-            (
-              products,
-              listGetState,
-              status,
-              currentPage,
-              hasReachedMax,
-              paginationErrorMsg,
-            ) => hasReachedMax,
-        orElse: () => false,
-      );
+      final paginationState = _extractPaginationState(currentState);
+      if (paginationState == null) return;
 
-      final isLoadingMore = currentState.maybeWhen(
-        success:
-            (
-              products,
-              listGetState,
-              status,
-              currentPage,
-              hasReachedMax,
-              paginationErrorMsg,
-            ) => status == LoadingStatus.loadingMore,
-        orElse: () => false,
-      );
-      if (_isFetching || isLoadingMore || isMaxReached) return;
-      if (_scrollController.position.pixels >=
-              _scrollController.position.maxScrollExtent - 200 ||
-          isFromClick) {
-        _isFetching = true;
-        context.read<ProductsListBloc>().add(
-          ProductsListEvent.getList(listGetState: ListGetType.isFromPagination),
-        );
-        _fetchTimer?.cancel();
-        _fetchTimer = Timer(const Duration(milliseconds: 300), () {
-          _isFetching = false;
-        });
+      if (_shouldTriggerPagination(paginationState, isFromClick)) {
+        _triggerPagination();
       }
     } catch (e) {
-      print('Error: $e');
+      print('Error in scroll listener: $e');
     }
+  }
+
+  // Extract pagination state safely
+  _PaginationState? _extractPaginationState(dynamic state) {
+    if (state is ProductsListSuccess) {
+      return _PaginationState(
+        hasReachedMax: state.hasReachedMax,
+        isLoading: state.status == LoadingStatus.loadingMore,
+        productsCount: state.products.length,
+      );
+    }
+    return null;
+  }
+
+  // Check if pagination should be triggered
+  bool _shouldTriggerPagination(
+    _PaginationState paginationState,
+    bool isFromClick,
+  ) {
+    if (_isFetching ||
+        paginationState.isLoading ||
+        paginationState.hasReachedMax) {
+      return false;
+    }
+
+    if (isFromClick) return true;
+
+    return _scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200;
+  }
+
+  // Trigger pagination request
+  void _triggerPagination() {
+    _isFetching = true;
+
+    context.read<ProductsListBloc>().add(
+      ProductsListEvent.getList(listGetState: ListGetType.isFromPagination),
+    );
+
+    _fetchTimer?.cancel();
+    _fetchTimer = Timer(const Duration(milliseconds: 300), () {
+      _isFetching = false;
+    });
   }
 
   @override
@@ -112,13 +126,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
           Expanded(
             child: BlocConsumer<ProductsListBloc, ProductsListState>(
               listener: (context, state) {},
-              buildWhen: (previous, current) {
-                // Only rebuild if we're not in a loading state
-                // return current is ProductsListSuccess ||
-                //     current is ProductsListInitial ||
-                //     current is ProductsListFailure;
-                return true;
-              },
+              buildWhen: (previous, current) => true,
               builder: (context, state) {
                 return state.maybeWhen(
                   success: (
@@ -129,92 +137,14 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     hasReachedMax,
                     paginationErrorMsg,
                   ) {
-                    if (state is ProductsListSuccess) {
-                      final products = state.products;
-                      if (state.status == LoadingStatus.loading) {
-                        return Center(child: Text("Loading products..."));
-                      } else {
-                        bool needToAddExtraIndex =
-                            ((state.status == LoadingStatus.loadingMore) ||
-                                state.status == LoadingStatus.failure);
-                        return RefreshIndicator(
-                          onRefresh: () async {
-                            context.read<ProductsListBloc>().add(
-                              ProductsListEvent.getList(
-                                listGetState: ListGetType.isFromStart,
-                              ),
-                            );
-                          },
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: ListView.separated(
-                                  shrinkWrap: true,
-                                  key: const PageStorageKey('products_list'),
-                                  controller: _scrollController,
-                                  padding: EdgeInsets.only(
-                                    left: 16.w,
-                                    right: 16.w,
-                                    top: 16.h,
-                                    bottom: 30.h,
-                                  ),
-                                  itemCount:
-                                      products.length +
-                                      (needToAddExtraIndex ? 1 : 0),
-                                  separatorBuilder:
-                                      (_, __) => const SizedBox(height: 16),
-                                  itemBuilder: (context, index) {
-                                    if (index == products.length) {
-                                      if (state.status ==
-                                          LoadingStatus.loadingMore) {
-                                        return const Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.symmetric(
-                                              vertical: 16,
-                                            ),
-                                            child: CircularProgressIndicator(),
-                                          ),
-                                        );
-                                      } else {
-                                        return RetryWidget(
-                                          fromPagination: true,
-                                          error: state.paginationErrorMsg ?? '',
-                                          onRetry: () {
-                                            _onScroll();
-                                          },
-                                        );
-                                      }
-                                    }
-                                    final product = products[index];
-                                    return ListItem(
-                                      onClickOnSelection: () {
-                                        context.read<ProductsListBloc>().add(
-                                          ProductsListEvent.selectProduct(
-                                            index: index,
-                                          ),
-                                        );
-                                      },
-                                      onClickViewDetail: () {
-                                        context.pushNamed(
-                                          RouteNames.productDetail,
-                                          extra: product,
-                                        );
-                                      },
-                                      index: index,
-                                      product: product,
-                                      textTheme: textTheme,
-                                      colorScheme: colorScheme,
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }
-                    } else {
-                      return const SizedBox.shrink();
-                    }
+                    return _buildSuccessState(
+                      products: products,
+                      status: status,
+                      hasReachedMax: hasReachedMax,
+                      paginationErrorMsg: paginationErrorMsg,
+                      textTheme: textTheme,
+                      colorScheme: colorScheme,
+                    );
                   },
                   failure: (error) {
                     return RetryWidget(
@@ -243,4 +173,141 @@ class _ProductListScreenState extends State<ProductListScreen> {
       ),
     );
   }
+
+  // Extract success state building
+  Widget _buildSuccessState({
+    required List<ProductListLocal> products,
+    required LoadingStatus status,
+    required bool hasReachedMax,
+    String? paginationErrorMsg,
+    required TextTheme textTheme,
+    required ColorScheme colorScheme,
+  }) {
+    if (status == LoadingStatus.loading) {
+      return const Center(child: Text("Loading products..."));
+    }
+
+    final needToAddExtraIndex =
+        status == LoadingStatus.loadingMore || status == LoadingStatus.failure;
+
+    return RefreshIndicator(
+      onRefresh: _handleRefresh,
+      child: _buildProductList(
+        products: products,
+        needToAddExtraIndex: needToAddExtraIndex,
+        status: status,
+        paginationErrorMsg: paginationErrorMsg,
+        textTheme: textTheme,
+        colorScheme: colorScheme,
+      ),
+    );
+  }
+
+  // Extract product list building
+  Widget _buildProductList({
+    required List<ProductListLocal> products,
+    required bool needToAddExtraIndex,
+    required LoadingStatus status,
+    String? paginationErrorMsg,
+    required TextTheme textTheme,
+    required ColorScheme colorScheme,
+  }) {
+    return ListView.separated(
+      shrinkWrap: true,
+      key: const PageStorageKey('products_list'),
+      controller: _scrollController,
+      padding: EdgeInsets.only(
+        left: 16.w,
+        right: 16.w,
+        top: 16.h,
+        bottom: 30.h,
+      ),
+      itemCount: products.length + (needToAddExtraIndex ? 1 : 0),
+      separatorBuilder: (_, __) => const SizedBox(height: 16),
+      itemBuilder: (context, index) {
+        if (index == products.length) {
+          return _buildPaginationIndicator(status, paginationErrorMsg);
+        }
+
+        return _buildProductItem(
+          product: products[index],
+          index: index,
+          textTheme: textTheme,
+          colorScheme: colorScheme,
+        );
+      },
+    );
+  }
+
+  // Extract pagination indicator
+  Widget _buildPaginationIndicator(
+    LoadingStatus status,
+    String? paginationErrorMsg,
+  ) {
+    if (status == LoadingStatus.loadingMore) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 16),
+          child: CircularProgressIndicator(),
+        ),
+      );
+    } else if (status == LoadingStatus.failure) {
+      return RetryWidget(
+        fromPagination: true,
+        error: paginationErrorMsg ?? '',
+        onRetry: () => _onScroll(isFromClick: true),
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  // Extract product item building
+  Widget _buildProductItem({
+    required ProductListLocal product,
+    required int index,
+    required TextTheme textTheme,
+    required ColorScheme colorScheme,
+  }) {
+    return ListItem(
+      onClickOnSelection: () => _handleProductSelection(index),
+      onClickViewDetail: () => _handleProductDetail(product),
+      index: index,
+      product: product,
+      textTheme: textTheme,
+      colorScheme: colorScheme,
+    );
+  }
+
+  // Handle refresh
+  Future<void> _handleRefresh() async {
+    context.read<ProductsListBloc>().add(
+      ProductsListEvent.getList(listGetState: ListGetType.isFromStart),
+    );
+  }
+
+  // Handle product selection
+  void _handleProductSelection(int index) {
+    context.read<ProductsListBloc>().add(
+      ProductsListEvent.selectProduct(index: index),
+    );
+  }
+
+  // Handle product detail navigation
+  void _handleProductDetail(ProductListLocal product) {
+    context.pushNamed(RouteNames.productDetail, extra: product);
+  }
+}
+
+// Helper class to hold pagination state
+class _PaginationState {
+  final bool hasReachedMax;
+  final bool isLoading;
+  final int productsCount;
+
+  _PaginationState({
+    required this.hasReachedMax,
+    required this.isLoading,
+    required this.productsCount,
+  });
 }

@@ -1,4 +1,4 @@
-import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart';
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart';
 import 'package:bloc_demo_project/feature/products/presentation/bloc/product_detail_bloc/product_detail_bloc.dart';
 import 'package:bloc_demo_project/feature/products/presentation/bloc/product_detail_bloc/event/product_detail_event.dart';
 import 'package:bloc_demo_project/feature/products/presentation/bloc/product_detail_bloc/state/product_detail_state.dart';

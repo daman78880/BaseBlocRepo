@@ -38,11 +38,11 @@ class ProductsRemoteDataSourceImp implements ProductsRemoteDataSource {
   }
 
   @override
-  Future<ProductList> getProductDetail({required String pathParams}) async {
+  Future<ProductList> getProductDetail({required int id}) async {
     var response = await apiHelper.request(
       method: RequestType.get,
       endPoint: ApiConfig.products,
-      pathParams: pathParams,
+      pathParams: '$id',
       decoder: (data) => ProductList.fromJson(data),
     );
     if (response is Success<ProductList>) {

@@ -1,5 +1,5 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,417 +9,639 @@ part of 'product_detail_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
-// dart format off
 T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
 /// @nodoc
 mixin _$ProductDetailState {
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailState);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'ProductDetailState()';
-}
-
-
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(bool isLoading) loading,
+    required TResult Function(ProductListLocal product) success,
+    required TResult Function(String error) failure,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(bool isLoading)? loading,
+    TResult? Function(ProductListLocal product)? success,
+    TResult? Function(String error)? failure,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(bool isLoading)? loading,
+    TResult Function(ProductListLocal product)? success,
+    TResult Function(String error)? failure,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductDetailInitial value) initial,
+    required TResult Function(ProductDetailLoading value) loading,
+    required TResult Function(ProductDetailSuccess value) success,
+    required TResult Function(ProductDetailFailure value) failure,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductDetailInitial value)? initial,
+    TResult? Function(ProductDetailLoading value)? loading,
+    TResult? Function(ProductDetailSuccess value)? success,
+    TResult? Function(ProductDetailFailure value)? failure,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductDetailInitial value)? initial,
+    TResult Function(ProductDetailLoading value)? loading,
+    TResult Function(ProductDetailSuccess value)? success,
+    TResult Function(ProductDetailFailure value)? failure,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-class $ProductDetailStateCopyWith<$Res>  {
-$ProductDetailStateCopyWith(ProductDetailState _, $Res Function(ProductDetailState) __);
+abstract class $ProductDetailStateCopyWith<$Res> {
+  factory $ProductDetailStateCopyWith(
+          ProductDetailState value, $Res Function(ProductDetailState) then) =
+      _$ProductDetailStateCopyWithImpl<$Res, ProductDetailState>;
 }
 
+/// @nodoc
+class _$ProductDetailStateCopyWithImpl<$Res, $Val extends ProductDetailState>
+    implements $ProductDetailStateCopyWith<$Res> {
+  _$ProductDetailStateCopyWithImpl(this._value, this._then);
 
-/// Adds pattern-matching-related methods to [ProductDetailState].
-extension ProductDetailStatePatterns on ProductDetailState {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProductDetailInitial value)?  initial,TResult Function( ProductDetailLoading value)?  loading,TResult Function( ProductDetailSuccess value)?  success,TResult Function( ProductDetailFailure value)?  failure,required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case ProductDetailInitial() when initial != null:
-return initial(_that);case ProductDetailLoading() when loading != null:
-return loading(_that);case ProductDetailSuccess() when success != null:
-return success(_that);case ProductDetailFailure() when failure != null:
-return failure(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProductDetailInitial value)  initial,required TResult Function( ProductDetailLoading value)  loading,required TResult Function( ProductDetailSuccess value)  success,required TResult Function( ProductDetailFailure value)  failure,}){
-final _that = this;
-switch (_that) {
-case ProductDetailInitial():
-return initial(_that);case ProductDetailLoading():
-return loading(_that);case ProductDetailSuccess():
-return success(_that);case ProductDetailFailure():
-return failure(_that);}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProductDetailInitial value)?  initial,TResult? Function( ProductDetailLoading value)?  loading,TResult? Function( ProductDetailSuccess value)?  success,TResult? Function( ProductDetailFailure value)?  failure,}){
-final _that = this;
-switch (_that) {
-case ProductDetailInitial() when initial != null:
-return initial(_that);case ProductDetailLoading() when loading != null:
-return loading(_that);case ProductDetailSuccess() when success != null:
-return success(_that);case ProductDetailFailure() when failure != null:
-return failure(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( bool isLoading)?  loading,TResult Function( ProductListLocal product)?  success,TResult Function( String error)?  failure,required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case ProductDetailInitial() when initial != null:
-return initial();case ProductDetailLoading() when loading != null:
-return loading(_that.isLoading);case ProductDetailSuccess() when success != null:
-return success(_that.product);case ProductDetailFailure() when failure != null:
-return failure(_that.error);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( bool isLoading)  loading,required TResult Function( ProductListLocal product)  success,required TResult Function( String error)  failure,}) {final _that = this;
-switch (_that) {
-case ProductDetailInitial():
-return initial();case ProductDetailLoading():
-return loading(_that.isLoading);case ProductDetailSuccess():
-return success(_that.product);case ProductDetailFailure():
-return failure(_that.error);}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( bool isLoading)?  loading,TResult? Function( ProductListLocal product)?  success,TResult? Function( String error)?  failure,}) {final _that = this;
-switch (_that) {
-case ProductDetailInitial() when initial != null:
-return initial();case ProductDetailLoading() when loading != null:
-return loading(_that.isLoading);case ProductDetailSuccess() when success != null:
-return success(_that.product);case ProductDetailFailure() when failure != null:
-return failure(_that.error);case _:
-  return null;
-
-}
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
 }
 
+/// @nodoc
+abstract class _$$ProductDetailInitialImplCopyWith<$Res> {
+  factory _$$ProductDetailInitialImplCopyWith(_$ProductDetailInitialImpl value,
+          $Res Function(_$ProductDetailInitialImpl) then) =
+      __$$ProductDetailInitialImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ProductDetailInitialImplCopyWithImpl<$Res>
+    extends _$ProductDetailStateCopyWithImpl<$Res, _$ProductDetailInitialImpl>
+    implements _$$ProductDetailInitialImplCopyWith<$Res> {
+  __$$ProductDetailInitialImplCopyWithImpl(_$ProductDetailInitialImpl _value,
+      $Res Function(_$ProductDetailInitialImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
 
+class _$ProductDetailInitialImpl implements ProductDetailInitial {
+  const _$ProductDetailInitialImpl();
 
-class ProductDetailInitial implements ProductDetailState {
-  const ProductDetailInitial();
-  
+  @override
+  String toString() {
+    return 'ProductDetailState.initial()';
+  }
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductDetailInitialImpl);
+  }
 
+  @override
+  int get hashCode => runtimeType.hashCode;
 
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(bool isLoading) loading,
+    required TResult Function(ProductListLocal product) success,
+    required TResult Function(String error) failure,
+  }) {
+    return initial();
+  }
 
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(bool isLoading)? loading,
+    TResult? Function(ProductListLocal product)? success,
+    TResult? Function(String error)? failure,
+  }) {
+    return initial?.call();
+  }
 
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(bool isLoading)? loading,
+    TResult Function(ProductListLocal product)? success,
+    TResult Function(String error)? failure,
+    required TResult orElse(),
+  }) {
+    if (initial != null) {
+      return initial();
+    }
+    return orElse();
+  }
 
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailInitial);
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductDetailInitial value) initial,
+    required TResult Function(ProductDetailLoading value) loading,
+    required TResult Function(ProductDetailSuccess value) success,
+    required TResult Function(ProductDetailFailure value) failure,
+  }) {
+    return initial(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductDetailInitial value)? initial,
+    TResult? Function(ProductDetailLoading value)? loading,
+    TResult? Function(ProductDetailSuccess value)? success,
+    TResult? Function(ProductDetailFailure value)? failure,
+  }) {
+    return initial?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductDetailInitial value)? initial,
+    TResult Function(ProductDetailLoading value)? loading,
+    TResult Function(ProductDetailSuccess value)? success,
+    TResult Function(ProductDetailFailure value)? failure,
+    required TResult orElse(),
+  }) {
+    if (initial != null) {
+      return initial(this);
+    }
+    return orElse();
+  }
 }
 
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'ProductDetailState.initial()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class ProductDetailLoading implements ProductDetailState {
-  const ProductDetailLoading({required this.isLoading});
-  
-
- final  bool isLoading;
-
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductDetailLoadingCopyWith<ProductDetailLoading> get copyWith => _$ProductDetailLoadingCopyWithImpl<ProductDetailLoading>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailLoading&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,isLoading);
-
-@override
-String toString() {
-  return 'ProductDetailState.loading(isLoading: $isLoading)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $ProductDetailLoadingCopyWith<$Res> implements $ProductDetailStateCopyWith<$Res> {
-  factory $ProductDetailLoadingCopyWith(ProductDetailLoading value, $Res Function(ProductDetailLoading) _then) = _$ProductDetailLoadingCopyWithImpl;
-@useResult
-$Res call({
- bool isLoading
-});
-
-
-
-
-}
-/// @nodoc
-class _$ProductDetailLoadingCopyWithImpl<$Res>
-    implements $ProductDetailLoadingCopyWith<$Res> {
-  _$ProductDetailLoadingCopyWithImpl(this._self, this._then);
-
-  final ProductDetailLoading _self;
-  final $Res Function(ProductDetailLoading) _then;
-
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? isLoading = null,}) {
-  return _then(ProductDetailLoading(
-isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class ProductDetailSuccess implements ProductDetailState {
-  const ProductDetailSuccess({required this.product});
-  
-
- final  ProductListLocal product;
-
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductDetailSuccessCopyWith<ProductDetailSuccess> get copyWith => _$ProductDetailSuccessCopyWithImpl<ProductDetailSuccess>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailSuccess&&(identical(other.product, product) || other.product == product));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,product);
-
-@override
-String toString() {
-  return 'ProductDetailState.success(product: $product)';
-}
-
-
+abstract class ProductDetailInitial implements ProductDetailState {
+  const factory ProductDetailInitial() = _$ProductDetailInitialImpl;
 }
 
 /// @nodoc
-abstract mixin class $ProductDetailSuccessCopyWith<$Res> implements $ProductDetailStateCopyWith<$Res> {
-  factory $ProductDetailSuccessCopyWith(ProductDetailSuccess value, $Res Function(ProductDetailSuccess) _then) = _$ProductDetailSuccessCopyWithImpl;
-@useResult
-$Res call({
- ProductListLocal product
-});
-
-
-$ProductListLocalCopyWith<$Res> get product;
-
+abstract class _$$ProductDetailLoadingImplCopyWith<$Res> {
+  factory _$$ProductDetailLoadingImplCopyWith(_$ProductDetailLoadingImpl value,
+          $Res Function(_$ProductDetailLoadingImpl) then) =
+      __$$ProductDetailLoadingImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({bool isLoading});
 }
+
 /// @nodoc
-class _$ProductDetailSuccessCopyWithImpl<$Res>
-    implements $ProductDetailSuccessCopyWith<$Res> {
-  _$ProductDetailSuccessCopyWithImpl(this._self, this._then);
+class __$$ProductDetailLoadingImplCopyWithImpl<$Res>
+    extends _$ProductDetailStateCopyWithImpl<$Res, _$ProductDetailLoadingImpl>
+    implements _$$ProductDetailLoadingImplCopyWith<$Res> {
+  __$$ProductDetailLoadingImplCopyWithImpl(_$ProductDetailLoadingImpl _value,
+      $Res Function(_$ProductDetailLoadingImpl) _then)
+      : super(_value, _then);
 
-  final ProductDetailSuccess _self;
-  final $Res Function(ProductDetailSuccess) _then;
-
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? product = null,}) {
-  return _then(ProductDetailSuccess(
-product: null == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
-as ProductListLocal,
-  ));
-}
-
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ProductListLocalCopyWith<$Res> get product {
-  
-  return $ProductListLocalCopyWith<$Res>(_self.product, (value) {
-    return _then(_self.copyWith(product: value));
-  });
-}
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isLoading = null,
+  }) {
+    return _then(_$ProductDetailLoadingImpl(
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
 }
 
 /// @nodoc
 
+class _$ProductDetailLoadingImpl implements ProductDetailLoading {
+  const _$ProductDetailLoadingImpl({required this.isLoading});
 
-class ProductDetailFailure implements ProductDetailState {
-  const ProductDetailFailure({required this.error});
-  
+  @override
+  final bool isLoading;
 
- final  String error;
+  @override
+  String toString() {
+    return 'ProductDetailState.loading(isLoading: $isLoading)';
+  }
 
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductDetailFailureCopyWith<ProductDetailFailure> get copyWith => _$ProductDetailFailureCopyWithImpl<ProductDetailFailure>(this, _$identity);
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductDetailLoadingImpl &&
+            (identical(other.isLoading, isLoading) ||
+                other.isLoading == isLoading));
+  }
 
+  @override
+  int get hashCode => Object.hash(runtimeType, isLoading);
 
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductDetailLoadingImplCopyWith<_$ProductDetailLoadingImpl>
+      get copyWith =>
+          __$$ProductDetailLoadingImplCopyWithImpl<_$ProductDetailLoadingImpl>(
+              this, _$identity);
 
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailFailure&&(identical(other.error, error) || other.error == error));
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(bool isLoading) loading,
+    required TResult Function(ProductListLocal product) success,
+    required TResult Function(String error) failure,
+  }) {
+    return loading(isLoading);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(bool isLoading)? loading,
+    TResult? Function(ProductListLocal product)? success,
+    TResult? Function(String error)? failure,
+  }) {
+    return loading?.call(isLoading);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(bool isLoading)? loading,
+    TResult Function(ProductListLocal product)? success,
+    TResult Function(String error)? failure,
+    required TResult orElse(),
+  }) {
+    if (loading != null) {
+      return loading(isLoading);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductDetailInitial value) initial,
+    required TResult Function(ProductDetailLoading value) loading,
+    required TResult Function(ProductDetailSuccess value) success,
+    required TResult Function(ProductDetailFailure value) failure,
+  }) {
+    return loading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductDetailInitial value)? initial,
+    TResult? Function(ProductDetailLoading value)? loading,
+    TResult? Function(ProductDetailSuccess value)? success,
+    TResult? Function(ProductDetailFailure value)? failure,
+  }) {
+    return loading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductDetailInitial value)? initial,
+    TResult Function(ProductDetailLoading value)? loading,
+    TResult Function(ProductDetailSuccess value)? success,
+    TResult Function(ProductDetailFailure value)? failure,
+    required TResult orElse(),
+  }) {
+    if (loading != null) {
+      return loading(this);
+    }
+    return orElse();
+  }
 }
 
+abstract class ProductDetailLoading implements ProductDetailState {
+  const factory ProductDetailLoading({required final bool isLoading}) =
+      _$ProductDetailLoadingImpl;
 
-@override
-int get hashCode => Object.hash(runtimeType,error);
-
-@override
-String toString() {
-  return 'ProductDetailState.failure(error: $error)';
-}
-
-
+  bool get isLoading;
+  @JsonKey(ignore: true)
+  _$$ProductDetailLoadingImplCopyWith<_$ProductDetailLoadingImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract mixin class $ProductDetailFailureCopyWith<$Res> implements $ProductDetailStateCopyWith<$Res> {
-  factory $ProductDetailFailureCopyWith(ProductDetailFailure value, $Res Function(ProductDetailFailure) _then) = _$ProductDetailFailureCopyWithImpl;
-@useResult
-$Res call({
- String error
-});
-
-
-
-
+abstract class _$$ProductDetailSuccessImplCopyWith<$Res> {
+  factory _$$ProductDetailSuccessImplCopyWith(_$ProductDetailSuccessImpl value,
+          $Res Function(_$ProductDetailSuccessImpl) then) =
+      __$$ProductDetailSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({ProductListLocal product});
 }
+
 /// @nodoc
-class _$ProductDetailFailureCopyWithImpl<$Res>
-    implements $ProductDetailFailureCopyWith<$Res> {
-  _$ProductDetailFailureCopyWithImpl(this._self, this._then);
+class __$$ProductDetailSuccessImplCopyWithImpl<$Res>
+    extends _$ProductDetailStateCopyWithImpl<$Res, _$ProductDetailSuccessImpl>
+    implements _$$ProductDetailSuccessImplCopyWith<$Res> {
+  __$$ProductDetailSuccessImplCopyWithImpl(_$ProductDetailSuccessImpl _value,
+      $Res Function(_$ProductDetailSuccessImpl) _then)
+      : super(_value, _then);
 
-  final ProductDetailFailure _self;
-  final $Res Function(ProductDetailFailure) _then;
-
-/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
-  return _then(ProductDetailFailure(
-error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? product = null,
+  }) {
+    return _then(_$ProductDetailSuccessImpl(
+      product: null == product
+          ? _value.product
+          : product // ignore: cast_nullable_to_non_nullable
+              as ProductListLocal,
+    ));
+  }
 }
 
+/// @nodoc
 
+class _$ProductDetailSuccessImpl implements ProductDetailSuccess {
+  const _$ProductDetailSuccessImpl({required this.product});
+
+  @override
+  final ProductListLocal product;
+
+  @override
+  String toString() {
+    return 'ProductDetailState.success(product: $product)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductDetailSuccessImpl &&
+            (identical(other.product, product) || other.product == product));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, product);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductDetailSuccessImplCopyWith<_$ProductDetailSuccessImpl>
+      get copyWith =>
+          __$$ProductDetailSuccessImplCopyWithImpl<_$ProductDetailSuccessImpl>(
+              this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(bool isLoading) loading,
+    required TResult Function(ProductListLocal product) success,
+    required TResult Function(String error) failure,
+  }) {
+    return success(product);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(bool isLoading)? loading,
+    TResult? Function(ProductListLocal product)? success,
+    TResult? Function(String error)? failure,
+  }) {
+    return success?.call(product);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(bool isLoading)? loading,
+    TResult Function(ProductListLocal product)? success,
+    TResult Function(String error)? failure,
+    required TResult orElse(),
+  }) {
+    if (success != null) {
+      return success(product);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductDetailInitial value) initial,
+    required TResult Function(ProductDetailLoading value) loading,
+    required TResult Function(ProductDetailSuccess value) success,
+    required TResult Function(ProductDetailFailure value) failure,
+  }) {
+    return success(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductDetailInitial value)? initial,
+    TResult? Function(ProductDetailLoading value)? loading,
+    TResult? Function(ProductDetailSuccess value)? success,
+    TResult? Function(ProductDetailFailure value)? failure,
+  }) {
+    return success?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductDetailInitial value)? initial,
+    TResult Function(ProductDetailLoading value)? loading,
+    TResult Function(ProductDetailSuccess value)? success,
+    TResult Function(ProductDetailFailure value)? failure,
+    required TResult orElse(),
+  }) {
+    if (success != null) {
+      return success(this);
+    }
+    return orElse();
+  }
 }
 
-// dart format on
+abstract class ProductDetailSuccess implements ProductDetailState {
+  const factory ProductDetailSuccess(
+      {required final ProductListLocal product}) = _$ProductDetailSuccessImpl;
+
+  ProductListLocal get product;
+  @JsonKey(ignore: true)
+  _$$ProductDetailSuccessImplCopyWith<_$ProductDetailSuccessImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ProductDetailFailureImplCopyWith<$Res> {
+  factory _$$ProductDetailFailureImplCopyWith(_$ProductDetailFailureImpl value,
+          $Res Function(_$ProductDetailFailureImpl) then) =
+      __$$ProductDetailFailureImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String error});
+}
+
+/// @nodoc
+class __$$ProductDetailFailureImplCopyWithImpl<$Res>
+    extends _$ProductDetailStateCopyWithImpl<$Res, _$ProductDetailFailureImpl>
+    implements _$$ProductDetailFailureImplCopyWith<$Res> {
+  __$$ProductDetailFailureImplCopyWithImpl(_$ProductDetailFailureImpl _value,
+      $Res Function(_$ProductDetailFailureImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? error = null,
+  }) {
+    return _then(_$ProductDetailFailureImpl(
+      error: null == error
+          ? _value.error
+          : error // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ProductDetailFailureImpl implements ProductDetailFailure {
+  const _$ProductDetailFailureImpl({required this.error});
+
+  @override
+  final String error;
+
+  @override
+  String toString() {
+    return 'ProductDetailState.failure(error: $error)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductDetailFailureImpl &&
+            (identical(other.error, error) || other.error == error));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, error);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductDetailFailureImplCopyWith<_$ProductDetailFailureImpl>
+      get copyWith =>
+          __$$ProductDetailFailureImplCopyWithImpl<_$ProductDetailFailureImpl>(
+              this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(bool isLoading) loading,
+    required TResult Function(ProductListLocal product) success,
+    required TResult Function(String error) failure,
+  }) {
+    return failure(error);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(bool isLoading)? loading,
+    TResult? Function(ProductListLocal product)? success,
+    TResult? Function(String error)? failure,
+  }) {
+    return failure?.call(error);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(bool isLoading)? loading,
+    TResult Function(ProductListLocal product)? success,
+    TResult Function(String error)? failure,
+    required TResult orElse(),
+  }) {
+    if (failure != null) {
+      return failure(error);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductDetailInitial value) initial,
+    required TResult Function(ProductDetailLoading value) loading,
+    required TResult Function(ProductDetailSuccess value) success,
+    required TResult Function(ProductDetailFailure value) failure,
+  }) {
+    return failure(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductDetailInitial value)? initial,
+    TResult? Function(ProductDetailLoading value)? loading,
+    TResult? Function(ProductDetailSuccess value)? success,
+    TResult? Function(ProductDetailFailure value)? failure,
+  }) {
+    return failure?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductDetailInitial value)? initial,
+    TResult Function(ProductDetailLoading value)? loading,
+    TResult Function(ProductDetailSuccess value)? success,
+    TResult Function(ProductDetailFailure value)? failure,
+    required TResult orElse(),
+  }) {
+    if (failure != null) {
+      return failure(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class ProductDetailFailure implements ProductDetailState {
+  const factory ProductDetailFailure({required final String error}) =
+      _$ProductDetailFailureImpl;
+
+  String get error;
+  @JsonKey(ignore: true)
+  _$$ProductDetailFailureImplCopyWith<_$ProductDetailFailureImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}

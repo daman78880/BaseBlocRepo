@@ -1,5 +1,5 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,374 +9,610 @@ part of 'products_list_event.dart';
 // FreezedGenerator
 // **************************************************************************
 
-// dart format off
 T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
 /// @nodoc
 mixin _$ProductsListEvent {
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsListEvent);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'ProductsListEvent()';
-}
-
-
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(ListGetType listGetState) getList,
+    required TResult Function(int index) selectProduct,
+    required TResult Function() refreshList,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(ListGetType listGetState)? getList,
+    TResult? Function(int index)? selectProduct,
+    TResult? Function()? refreshList,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(ListGetType listGetState)? getList,
+    TResult Function(int index)? selectProduct,
+    TResult Function()? refreshList,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductsListEventInitial value) initial,
+    required TResult Function(ProductsListGetList value) getList,
+    required TResult Function(ProductsListSelectProduct value) selectProduct,
+    required TResult Function(ProductsListRefresh value) refreshList,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductsListEventInitial value)? initial,
+    TResult? Function(ProductsListGetList value)? getList,
+    TResult? Function(ProductsListSelectProduct value)? selectProduct,
+    TResult? Function(ProductsListRefresh value)? refreshList,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductsListEventInitial value)? initial,
+    TResult Function(ProductsListGetList value)? getList,
+    TResult Function(ProductsListSelectProduct value)? selectProduct,
+    TResult Function(ProductsListRefresh value)? refreshList,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-class $ProductsListEventCopyWith<$Res>  {
-$ProductsListEventCopyWith(ProductsListEvent _, $Res Function(ProductsListEvent) __);
+abstract class $ProductsListEventCopyWith<$Res> {
+  factory $ProductsListEventCopyWith(
+          ProductsListEvent value, $Res Function(ProductsListEvent) then) =
+      _$ProductsListEventCopyWithImpl<$Res, ProductsListEvent>;
 }
 
+/// @nodoc
+class _$ProductsListEventCopyWithImpl<$Res, $Val extends ProductsListEvent>
+    implements $ProductsListEventCopyWith<$Res> {
+  _$ProductsListEventCopyWithImpl(this._value, this._then);
 
-/// Adds pattern-matching-related methods to [ProductsListEvent].
-extension ProductsListEventPatterns on ProductsListEvent {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProductsListEventInitial value)?  initial,TResult Function( ProductsListGetList value)?  getList,TResult Function( ProductsListSelectProduct value)?  selectProduct,TResult Function( ProductsListRefresh value)?  refreshList,required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case ProductsListEventInitial() when initial != null:
-return initial(_that);case ProductsListGetList() when getList != null:
-return getList(_that);case ProductsListSelectProduct() when selectProduct != null:
-return selectProduct(_that);case ProductsListRefresh() when refreshList != null:
-return refreshList(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProductsListEventInitial value)  initial,required TResult Function( ProductsListGetList value)  getList,required TResult Function( ProductsListSelectProduct value)  selectProduct,required TResult Function( ProductsListRefresh value)  refreshList,}){
-final _that = this;
-switch (_that) {
-case ProductsListEventInitial():
-return initial(_that);case ProductsListGetList():
-return getList(_that);case ProductsListSelectProduct():
-return selectProduct(_that);case ProductsListRefresh():
-return refreshList(_that);}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProductsListEventInitial value)?  initial,TResult? Function( ProductsListGetList value)?  getList,TResult? Function( ProductsListSelectProduct value)?  selectProduct,TResult? Function( ProductsListRefresh value)?  refreshList,}){
-final _that = this;
-switch (_that) {
-case ProductsListEventInitial() when initial != null:
-return initial(_that);case ProductsListGetList() when getList != null:
-return getList(_that);case ProductsListSelectProduct() when selectProduct != null:
-return selectProduct(_that);case ProductsListRefresh() when refreshList != null:
-return refreshList(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( ListGetType listGetState)?  getList,TResult Function( int index)?  selectProduct,TResult Function()?  refreshList,required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case ProductsListEventInitial() when initial != null:
-return initial();case ProductsListGetList() when getList != null:
-return getList(_that.listGetState);case ProductsListSelectProduct() when selectProduct != null:
-return selectProduct(_that.index);case ProductsListRefresh() when refreshList != null:
-return refreshList();case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( ListGetType listGetState)  getList,required TResult Function( int index)  selectProduct,required TResult Function()  refreshList,}) {final _that = this;
-switch (_that) {
-case ProductsListEventInitial():
-return initial();case ProductsListGetList():
-return getList(_that.listGetState);case ProductsListSelectProduct():
-return selectProduct(_that.index);case ProductsListRefresh():
-return refreshList();}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( ListGetType listGetState)?  getList,TResult? Function( int index)?  selectProduct,TResult? Function()?  refreshList,}) {final _that = this;
-switch (_that) {
-case ProductsListEventInitial() when initial != null:
-return initial();case ProductsListGetList() when getList != null:
-return getList(_that.listGetState);case ProductsListSelectProduct() when selectProduct != null:
-return selectProduct(_that.index);case ProductsListRefresh() when refreshList != null:
-return refreshList();case _:
-  return null;
-
-}
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
 }
 
+/// @nodoc
+abstract class _$$ProductsListEventInitialImplCopyWith<$Res> {
+  factory _$$ProductsListEventInitialImplCopyWith(
+          _$ProductsListEventInitialImpl value,
+          $Res Function(_$ProductsListEventInitialImpl) then) =
+      __$$ProductsListEventInitialImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ProductsListEventInitialImplCopyWithImpl<$Res>
+    extends _$ProductsListEventCopyWithImpl<$Res,
+        _$ProductsListEventInitialImpl>
+    implements _$$ProductsListEventInitialImplCopyWith<$Res> {
+  __$$ProductsListEventInitialImplCopyWithImpl(
+      _$ProductsListEventInitialImpl _value,
+      $Res Function(_$ProductsListEventInitialImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
 
+class _$ProductsListEventInitialImpl implements ProductsListEventInitial {
+  const _$ProductsListEventInitialImpl();
 
-class ProductsListEventInitial implements ProductsListEvent {
-  const ProductsListEventInitial();
-  
+  @override
+  String toString() {
+    return 'ProductsListEvent.initial()';
+  }
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductsListEventInitialImpl);
+  }
 
+  @override
+  int get hashCode => runtimeType.hashCode;
 
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(ListGetType listGetState) getList,
+    required TResult Function(int index) selectProduct,
+    required TResult Function() refreshList,
+  }) {
+    return initial();
+  }
 
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(ListGetType listGetState)? getList,
+    TResult? Function(int index)? selectProduct,
+    TResult? Function()? refreshList,
+  }) {
+    return initial?.call();
+  }
 
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(ListGetType listGetState)? getList,
+    TResult Function(int index)? selectProduct,
+    TResult Function()? refreshList,
+    required TResult orElse(),
+  }) {
+    if (initial != null) {
+      return initial();
+    }
+    return orElse();
+  }
 
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsListEventInitial);
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductsListEventInitial value) initial,
+    required TResult Function(ProductsListGetList value) getList,
+    required TResult Function(ProductsListSelectProduct value) selectProduct,
+    required TResult Function(ProductsListRefresh value) refreshList,
+  }) {
+    return initial(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductsListEventInitial value)? initial,
+    TResult? Function(ProductsListGetList value)? getList,
+    TResult? Function(ProductsListSelectProduct value)? selectProduct,
+    TResult? Function(ProductsListRefresh value)? refreshList,
+  }) {
+    return initial?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductsListEventInitial value)? initial,
+    TResult Function(ProductsListGetList value)? getList,
+    TResult Function(ProductsListSelectProduct value)? selectProduct,
+    TResult Function(ProductsListRefresh value)? refreshList,
+    required TResult orElse(),
+  }) {
+    if (initial != null) {
+      return initial(this);
+    }
+    return orElse();
+  }
 }
 
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'ProductsListEvent.initial()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class ProductsListGetList implements ProductsListEvent {
-  const ProductsListGetList({required this.listGetState});
-  
-
- final  ListGetType listGetState;
-
-/// Create a copy of ProductsListEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductsListGetListCopyWith<ProductsListGetList> get copyWith => _$ProductsListGetListCopyWithImpl<ProductsListGetList>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsListGetList&&(identical(other.listGetState, listGetState) || other.listGetState == listGetState));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,listGetState);
-
-@override
-String toString() {
-  return 'ProductsListEvent.getList(listGetState: $listGetState)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $ProductsListGetListCopyWith<$Res> implements $ProductsListEventCopyWith<$Res> {
-  factory $ProductsListGetListCopyWith(ProductsListGetList value, $Res Function(ProductsListGetList) _then) = _$ProductsListGetListCopyWithImpl;
-@useResult
-$Res call({
- ListGetType listGetState
-});
-
-
-
-
-}
-/// @nodoc
-class _$ProductsListGetListCopyWithImpl<$Res>
-    implements $ProductsListGetListCopyWith<$Res> {
-  _$ProductsListGetListCopyWithImpl(this._self, this._then);
-
-  final ProductsListGetList _self;
-  final $Res Function(ProductsListGetList) _then;
-
-/// Create a copy of ProductsListEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? listGetState = null,}) {
-  return _then(ProductsListGetList(
-listGetState: null == listGetState ? _self.listGetState : listGetState // ignore: cast_nullable_to_non_nullable
-as ListGetType,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class ProductsListSelectProduct implements ProductsListEvent {
-  const ProductsListSelectProduct({required this.index});
-  
-
- final  int index;
-
-/// Create a copy of ProductsListEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductsListSelectProductCopyWith<ProductsListSelectProduct> get copyWith => _$ProductsListSelectProductCopyWithImpl<ProductsListSelectProduct>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsListSelectProduct&&(identical(other.index, index) || other.index == index));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,index);
-
-@override
-String toString() {
-  return 'ProductsListEvent.selectProduct(index: $index)';
-}
-
-
+abstract class ProductsListEventInitial implements ProductsListEvent {
+  const factory ProductsListEventInitial() = _$ProductsListEventInitialImpl;
 }
 
 /// @nodoc
-abstract mixin class $ProductsListSelectProductCopyWith<$Res> implements $ProductsListEventCopyWith<$Res> {
-  factory $ProductsListSelectProductCopyWith(ProductsListSelectProduct value, $Res Function(ProductsListSelectProduct) _then) = _$ProductsListSelectProductCopyWithImpl;
-@useResult
-$Res call({
- int index
-});
-
-
-
-
+abstract class _$$ProductsListGetListImplCopyWith<$Res> {
+  factory _$$ProductsListGetListImplCopyWith(_$ProductsListGetListImpl value,
+          $Res Function(_$ProductsListGetListImpl) then) =
+      __$$ProductsListGetListImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({ListGetType listGetState});
 }
+
 /// @nodoc
-class _$ProductsListSelectProductCopyWithImpl<$Res>
-    implements $ProductsListSelectProductCopyWith<$Res> {
-  _$ProductsListSelectProductCopyWithImpl(this._self, this._then);
+class __$$ProductsListGetListImplCopyWithImpl<$Res>
+    extends _$ProductsListEventCopyWithImpl<$Res, _$ProductsListGetListImpl>
+    implements _$$ProductsListGetListImplCopyWith<$Res> {
+  __$$ProductsListGetListImplCopyWithImpl(_$ProductsListGetListImpl _value,
+      $Res Function(_$ProductsListGetListImpl) _then)
+      : super(_value, _then);
 
-  final ProductsListSelectProduct _self;
-  final $Res Function(ProductsListSelectProduct) _then;
-
-/// Create a copy of ProductsListEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? index = null,}) {
-  return _then(ProductsListSelectProduct(
-index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? listGetState = null,
+  }) {
+    return _then(_$ProductsListGetListImpl(
+      listGetState: null == listGetState
+          ? _value.listGetState
+          : listGetState // ignore: cast_nullable_to_non_nullable
+              as ListGetType,
+    ));
+  }
 }
 
 /// @nodoc
 
+class _$ProductsListGetListImpl implements ProductsListGetList {
+  const _$ProductsListGetListImpl({required this.listGetState});
 
-class ProductsListRefresh implements ProductsListEvent {
-  const ProductsListRefresh();
-  
+  @override
+  final ListGetType listGetState;
 
+  @override
+  String toString() {
+    return 'ProductsListEvent.getList(listGetState: $listGetState)';
+  }
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductsListGetListImpl &&
+            (identical(other.listGetState, listGetState) ||
+                other.listGetState == listGetState));
+  }
 
+  @override
+  int get hashCode => Object.hash(runtimeType, listGetState);
 
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductsListGetListImplCopyWith<_$ProductsListGetListImpl> get copyWith =>
+      __$$ProductsListGetListImplCopyWithImpl<_$ProductsListGetListImpl>(
+          this, _$identity);
 
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(ListGetType listGetState) getList,
+    required TResult Function(int index) selectProduct,
+    required TResult Function() refreshList,
+  }) {
+    return getList(listGetState);
+  }
 
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsListRefresh);
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(ListGetType listGetState)? getList,
+    TResult? Function(int index)? selectProduct,
+    TResult? Function()? refreshList,
+  }) {
+    return getList?.call(listGetState);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(ListGetType listGetState)? getList,
+    TResult Function(int index)? selectProduct,
+    TResult Function()? refreshList,
+    required TResult orElse(),
+  }) {
+    if (getList != null) {
+      return getList(listGetState);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductsListEventInitial value) initial,
+    required TResult Function(ProductsListGetList value) getList,
+    required TResult Function(ProductsListSelectProduct value) selectProduct,
+    required TResult Function(ProductsListRefresh value) refreshList,
+  }) {
+    return getList(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductsListEventInitial value)? initial,
+    TResult? Function(ProductsListGetList value)? getList,
+    TResult? Function(ProductsListSelectProduct value)? selectProduct,
+    TResult? Function(ProductsListRefresh value)? refreshList,
+  }) {
+    return getList?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductsListEventInitial value)? initial,
+    TResult Function(ProductsListGetList value)? getList,
+    TResult Function(ProductsListSelectProduct value)? selectProduct,
+    TResult Function(ProductsListRefresh value)? refreshList,
+    required TResult orElse(),
+  }) {
+    if (getList != null) {
+      return getList(this);
+    }
+    return orElse();
+  }
 }
 
+abstract class ProductsListGetList implements ProductsListEvent {
+  const factory ProductsListGetList({required final ListGetType listGetState}) =
+      _$ProductsListGetListImpl;
 
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'ProductsListEvent.refreshList()';
+  ListGetType get listGetState;
+  @JsonKey(ignore: true)
+  _$$ProductsListGetListImplCopyWith<_$ProductsListGetListImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
-
+/// @nodoc
+abstract class _$$ProductsListSelectProductImplCopyWith<$Res> {
+  factory _$$ProductsListSelectProductImplCopyWith(
+          _$ProductsListSelectProductImpl value,
+          $Res Function(_$ProductsListSelectProductImpl) then) =
+      __$$ProductsListSelectProductImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int index});
 }
 
+/// @nodoc
+class __$$ProductsListSelectProductImplCopyWithImpl<$Res>
+    extends _$ProductsListEventCopyWithImpl<$Res,
+        _$ProductsListSelectProductImpl>
+    implements _$$ProductsListSelectProductImplCopyWith<$Res> {
+  __$$ProductsListSelectProductImplCopyWithImpl(
+      _$ProductsListSelectProductImpl _value,
+      $Res Function(_$ProductsListSelectProductImpl) _then)
+      : super(_value, _then);
 
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? index = null,
+  }) {
+    return _then(_$ProductsListSelectProductImpl(
+      index: null == index
+          ? _value.index
+          : index // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
 
+/// @nodoc
 
-// dart format on
+class _$ProductsListSelectProductImpl implements ProductsListSelectProduct {
+  const _$ProductsListSelectProductImpl({required this.index});
+
+  @override
+  final int index;
+
+  @override
+  String toString() {
+    return 'ProductsListEvent.selectProduct(index: $index)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductsListSelectProductImpl &&
+            (identical(other.index, index) || other.index == index));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, index);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductsListSelectProductImplCopyWith<_$ProductsListSelectProductImpl>
+      get copyWith => __$$ProductsListSelectProductImplCopyWithImpl<
+          _$ProductsListSelectProductImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(ListGetType listGetState) getList,
+    required TResult Function(int index) selectProduct,
+    required TResult Function() refreshList,
+  }) {
+    return selectProduct(index);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(ListGetType listGetState)? getList,
+    TResult? Function(int index)? selectProduct,
+    TResult? Function()? refreshList,
+  }) {
+    return selectProduct?.call(index);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(ListGetType listGetState)? getList,
+    TResult Function(int index)? selectProduct,
+    TResult Function()? refreshList,
+    required TResult orElse(),
+  }) {
+    if (selectProduct != null) {
+      return selectProduct(index);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductsListEventInitial value) initial,
+    required TResult Function(ProductsListGetList value) getList,
+    required TResult Function(ProductsListSelectProduct value) selectProduct,
+    required TResult Function(ProductsListRefresh value) refreshList,
+  }) {
+    return selectProduct(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductsListEventInitial value)? initial,
+    TResult? Function(ProductsListGetList value)? getList,
+    TResult? Function(ProductsListSelectProduct value)? selectProduct,
+    TResult? Function(ProductsListRefresh value)? refreshList,
+  }) {
+    return selectProduct?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductsListEventInitial value)? initial,
+    TResult Function(ProductsListGetList value)? getList,
+    TResult Function(ProductsListSelectProduct value)? selectProduct,
+    TResult Function(ProductsListRefresh value)? refreshList,
+    required TResult orElse(),
+  }) {
+    if (selectProduct != null) {
+      return selectProduct(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class ProductsListSelectProduct implements ProductsListEvent {
+  const factory ProductsListSelectProduct({required final int index}) =
+      _$ProductsListSelectProductImpl;
+
+  int get index;
+  @JsonKey(ignore: true)
+  _$$ProductsListSelectProductImplCopyWith<_$ProductsListSelectProductImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ProductsListRefreshImplCopyWith<$Res> {
+  factory _$$ProductsListRefreshImplCopyWith(_$ProductsListRefreshImpl value,
+          $Res Function(_$ProductsListRefreshImpl) then) =
+      __$$ProductsListRefreshImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ProductsListRefreshImplCopyWithImpl<$Res>
+    extends _$ProductsListEventCopyWithImpl<$Res, _$ProductsListRefreshImpl>
+    implements _$$ProductsListRefreshImplCopyWith<$Res> {
+  __$$ProductsListRefreshImplCopyWithImpl(_$ProductsListRefreshImpl _value,
+      $Res Function(_$ProductsListRefreshImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$ProductsListRefreshImpl implements ProductsListRefresh {
+  const _$ProductsListRefreshImpl();
+
+  @override
+  String toString() {
+    return 'ProductsListEvent.refreshList()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductsListRefreshImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(ListGetType listGetState) getList,
+    required TResult Function(int index) selectProduct,
+    required TResult Function() refreshList,
+  }) {
+    return refreshList();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(ListGetType listGetState)? getList,
+    TResult? Function(int index)? selectProduct,
+    TResult? Function()? refreshList,
+  }) {
+    return refreshList?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(ListGetType listGetState)? getList,
+    TResult Function(int index)? selectProduct,
+    TResult Function()? refreshList,
+    required TResult orElse(),
+  }) {
+    if (refreshList != null) {
+      return refreshList();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProductsListEventInitial value) initial,
+    required TResult Function(ProductsListGetList value) getList,
+    required TResult Function(ProductsListSelectProduct value) selectProduct,
+    required TResult Function(ProductsListRefresh value) refreshList,
+  }) {
+    return refreshList(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ProductsListEventInitial value)? initial,
+    TResult? Function(ProductsListGetList value)? getList,
+    TResult? Function(ProductsListSelectProduct value)? selectProduct,
+    TResult? Function(ProductsListRefresh value)? refreshList,
+  }) {
+    return refreshList?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProductsListEventInitial value)? initial,
+    TResult Function(ProductsListGetList value)? getList,
+    TResult Function(ProductsListSelectProduct value)? selectProduct,
+    TResult Function(ProductsListRefresh value)? refreshList,
+    required TResult orElse(),
+  }) {
+    if (refreshList != null) {
+      return refreshList(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class ProductsListRefresh implements ProductsListEvent {
+  const factory ProductsListRefresh() = _$ProductsListRefreshImpl;
+}

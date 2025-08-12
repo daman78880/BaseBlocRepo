@@ -2,7 +2,7 @@ import 'package:bloc_demo_project/di.dart' show getIt;
 import 'package:bloc_demo_project/feature/login/domain/entities/user.dart';
 import 'package:bloc_demo_project/feature/login/presentation/bloc/login_bloc.dart';
 import 'package:bloc_demo_project/feature/login/presentation/screen/login_screenn.dart';
-import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart'
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
     show ProductListLocal;
 import 'package:bloc_demo_project/feature/products/presentation/bloc/product_detail_bloc/product_detail_bloc.dart'
     show ProductDetailBloc;

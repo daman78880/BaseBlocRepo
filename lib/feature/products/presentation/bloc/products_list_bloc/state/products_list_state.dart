@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../../../../core/constants/common_enums.dart';
-import '../../../../domain/entities/products_list_local.dart';
+import '../../../../domain/entities/product_list_local.dart';
 
 part 'products_list_state.freezed.dart';
 

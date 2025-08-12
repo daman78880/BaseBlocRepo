@@ -1,9 +1,11 @@
 import 'dart:developer' show log;
 
 import 'package:bloc_demo_project/core/network/api_result.dart' show Failure;
+import 'package:bloc_demo_project/feature/products/data/data_sources/product_cache_data_source.dart';
+import 'package:bloc_demo_project/feature/products/data/data_sources/product_local_data_source.dart';
 import 'package:bloc_demo_project/feature/products/data/data_sources/product_remote_data_source.dart'
     show ProductsRemoteDataSource;
-import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart'
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
     show ProductListLocal;
 import 'package:bloc_demo_project/feature/products/domain/repositories/product_repository.dart'
     show ProductsRepository;
@@ -11,8 +13,13 @@ import 'package:fpdart/fpdart.dart' show Either, Left, Right;
 
 class ProductsRepositoryImpl implements ProductsRepository {
   final ProductsRemoteDataSource productsRemoteDataSource;
-
-  ProductsRepositoryImpl(this.productsRemoteDataSource);
+  final ProductLocalDataSource _localDataSource;
+  final ProductCacheDataSource _cacheDataSource;
+  ProductsRepositoryImpl(
+    this.productsRemoteDataSource,
+    this._localDataSource,
+    this._cacheDataSource,
+  );
 
   @override
   Future<Either<Failure, List<ProductListLocal>>> getProducts({
@@ -38,12 +45,10 @@ class ProductsRepositoryImpl implements ProductsRepository {
 
   @override
   Future<Either<Failure, ProductListLocal>> getProductDetail({
-    required String pathParams,
+    required int id,
   }) async {
     try {
-      final product = await productsRemoteDataSource.getProductDetail(
-        pathParams: pathParams,
-      );
+      final product = await productsRemoteDataSource.getProductDetail(id: id);
       return Right(ProductListLocal.fromJson(product.toJson()));
     } catch (e) {
       log('==========e: $e');

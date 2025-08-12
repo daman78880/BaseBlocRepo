@@ -1,4 +1,4 @@
-import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart'
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
     show ProductListLocal;
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/network/api_result.dart';
@@ -10,6 +10,6 @@ abstract class ProductsRepository {
   });
 
   Future<Either<Failure, ProductListLocal>> getProductDetail({
-    required String pathParams,
+    required int id,
   });
 }

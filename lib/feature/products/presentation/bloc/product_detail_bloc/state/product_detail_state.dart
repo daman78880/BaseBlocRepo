@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../../../domain/entities/products_list_local.dart';
+import '../../../../domain/entities/product_list_local.dart';
 
 part 'product_detail_state.freezed.dart';
 

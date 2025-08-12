@@ -1,7 +1,7 @@
 import 'package:bloc_demo_project/core/common_widgets/button_bouncing_effect.dart';
 import 'package:bloc_demo_project/core/common_widgets/common_image_loader.dart'
     show CommonImageAsset, CommonImageLoader, CommonImageType;
-import 'package:bloc_demo_project/feature/products/domain/entities/products_list_local.dart'
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
     show ProductListLocal;
 import 'package:flutter/material.dart'
     show Card, ColorScheme, IconButton, Icons, ListTile, TextTheme;

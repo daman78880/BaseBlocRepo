@@ -7,5 +7,5 @@ abstract class ProductsRemoteDataSource {
     required String? pathParams,
   });
 
-  Future<ProductList> getProductDetail({required String pathParams});
+  Future<ProductList> getProductDetail({required int id});
 }

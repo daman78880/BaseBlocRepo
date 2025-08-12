@@ -35,9 +35,8 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
     
     emit(ProductDetailState.loading(isLoading: true));
     
-    String pathParams = '/$id';
     final product = await _productsUseCase.getProductDetail(
-      pathParams: pathParams,
+      id: id,
     );
     
     final result = product.fold(

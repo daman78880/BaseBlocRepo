@@ -6,12 +6,15 @@ import 'package:bloc_demo_project/feature/login/data/repositories/login_reposito
 import 'package:bloc_demo_project/feature/login/domain/repositories/login_repository.dart';
 import 'package:bloc_demo_project/feature/login/domain/usecases/login_user.dart';
 import 'package:bloc_demo_project/feature/login/presentation/bloc/login_bloc.dart';
+import 'package:bloc_demo_project/feature/products/data/data_sources/product_cache_data_source.dart';
+import 'package:bloc_demo_project/feature/products/data/data_sources/product_local_data_source.dart';
 import 'package:bloc_demo_project/feature/products/data/data_sources/product_remote_data_source.dart'
     show ProductsRemoteDataSource;
 import 'package:bloc_demo_project/feature/products/data/data_sources/product_remote_data_source_imp.dart'
     show ProductsRemoteDataSourceImp;
 import 'package:bloc_demo_project/feature/products/data/repositories_imp/product_repository_impl.dart'
     show ProductsRepositoryImpl;
+import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart';
 import 'package:bloc_demo_project/feature/products/domain/repositories/product_repository.dart'
     show ProductsRepository;
 import 'package:bloc_demo_project/feature/products/domain/use_cases/product_use_cases.dart'
@@ -26,8 +29,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+import 'package:isar/isar.dart';
 import 'core/network/api_helper.dart' show ApiHelper;
 import 'core/network/dio_client.dart' show DioClient;
+import 'package:path_provider/path_provider.dart';
 
 final getIt = GetIt.instance;
 
@@ -37,6 +42,7 @@ Future<void> initDependencies() async {
   _registerNetworking();
   _initAuth();
   _initProducts();
+  await _initIsar();
 }
 
 // Localization
@@ -68,6 +74,12 @@ void _registerLocalStorage() {
       return const FlutterSecureStorage();
     }
   });
+}
+
+Future<void> _initIsar() async {
+  final dir = await getApplicationDocumentsDirectory();
+  final isar = await Isar.open([ProductListLocalSchema], directory: dir.path);
+  getIt.registerLazySingleton<Isar>(() => isar);
 }
 
 // Android storage options
@@ -104,9 +116,19 @@ void _initProducts() {
     () => ProductsRemoteDataSourceImp(getIt<ApiHelper>()),
   );
 
+  getIt.registerLazySingleton<ProductCacheDataSource>(
+    () => ProductCacheDataSourceImpl(),
+  );
+  getIt.registerLazySingleton<ProductLocalDataSource>(
+    () => ProductLocalDataSourceImpl(getIt<Isar>()),
+  );
   // repository
   getIt.registerLazySingleton<ProductsRepository>(
-    () => ProductsRepositoryImpl(getIt<ProductsRemoteDataSource>()),
+    () => ProductsRepositoryImpl(
+      getIt<ProductsRemoteDataSource>(),
+      getIt<ProductLocalDataSource>(),
+      getIt<ProductCacheDataSource>(),
+    ),
   );
 
   // use cases
