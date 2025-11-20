@@ -138,7 +138,10 @@ void _initProducts() {
 
   // Bloc
   getIt.registerFactory(
-    () => ProductsListBloc(productsUseCase: getIt<ProductsUseCase>()),
+    () => ProductsListBloc(
+      productsUseCase: getIt<ProductsUseCase>(),
+      connectionChecker: getIt<ConnectionChecker>(),
+    ),
   );
   getIt.registerFactory(
     () => ProductDetailBloc(productsUseCase: getIt<ProductsUseCase>()),

@@ -1,5 +1,7 @@
 import 'dart:developer' show log;
 
+import 'package:bloc_demo_project/core/network/connection_checker.dart'
+    show ConnectionChecker;
 import 'package:bloc_demo_project/feature/products/domain/entities/product_list_local.dart'
     show ProductListLocal;
 import 'package:bloc_demo_project/feature/products/domain/use_cases/product_use_cases.dart'
@@ -163,10 +165,13 @@ import '../../../../../core/constants/common_enums.dart'
 class ProductsListBloc extends Bloc<ProductsListEvent, ProductsListState> {
   final ProductsUseCase _productsUseCase;
   static const int _pageSize = 15;
-
-  ProductsListBloc({required ProductsUseCase productsUseCase})
-    : _productsUseCase = productsUseCase,
-      super(const ProductsListState.initial()) {
+  final ConnectionChecker _connectionChecker;
+  ProductsListBloc({
+    required ProductsUseCase productsUseCase,
+    required ConnectionChecker connectionChecker,
+  }) : _productsUseCase = productsUseCase,
+       _connectionChecker = connectionChecker,
+       super(const ProductsListState.initial()) {
     on<ProductsListEvent>((event, emit) async {
       await event.when(
         initial: () async => _handleInitial(emit),
@@ -191,8 +196,27 @@ class ProductsListBloc extends Bloc<ProductsListEvent, ProductsListState> {
   ) async {
     try {
       final currentState = _getCurrentStateSafely();
+      final internetConnected = (await _connectionChecker.isConnected);
+      print(
+        'No internet connection t1 internetConnected $internetConnected and ${currentState?.listGetState}',
+      );
       if (!_shouldLoadMoreData(currentState, listGetState)) return;
-
+      if (!internetConnected &&
+          currentState?.listGetState == ListGetType.isFromPagination) {
+        print('No internet connection t2');
+        emit(
+          ProductsListSuccess(
+            status: LoadingStatus.failure,
+            paginationErrorMsg: 'No internet connection',
+            products: currentState?.products ?? [],
+            listGetState: ListGetType.isFromPagination,
+            currentPage: currentState?.currentPage ?? 0,
+            hasReachedMax: currentState?.hasReachedMax ?? false,
+          ),
+        );
+        return;
+      }
+      print('No internet connection t3');
       await _loadProducts(emit, currentState, listGetState);
     } catch (e) {
       log('Error in _handleGetList: $e');
@@ -294,8 +318,16 @@ class ProductsListBloc extends Bloc<ProductsListEvent, ProductsListState> {
     ProductsListSuccess? currentState,
     ListGetType listGetState,
   ) async {
-    final currentProducts = currentState?.products ?? [];
-    final offset = currentProducts.length;
+    var currentProducts = <ProductListLocal>[];
+    int offset = 0;
+    if (listGetState == ListGetType.isFromRefresh ||
+        listGetState == ListGetType.isFromStart) {
+      currentState = currentState?.copyWith(products: []);
+    } else {
+      currentProducts = currentState?.products ?? [];
+      offset = currentProducts.length;
+    }
+    print('listGetState: offSett $offset');
 
     final products = await _productsUseCase.getProductsList(
       queryParams: {"limit": _pageSize, "offset": offset},
