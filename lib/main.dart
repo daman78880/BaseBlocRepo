@@ -49,7 +49,6 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     );
     localization.onTranslatedLanguage = _onTranslatedLanguage;
     WidgetsBinding.instance.addObserver(this);
-
     super.initState();
   }
 

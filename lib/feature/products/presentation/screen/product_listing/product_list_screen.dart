@@ -1,7 +1,5 @@
 import 'dart:async' show Timer;
 
-import 'package:bloc_demo_project/core/common_widgets/button_bouncing_effect.dart'
-    show ButtonBouncingEffect;
 import 'package:bloc_demo_project/core/constants/common_enums.dart'
     show ListGetType, LoadingStatus;
 import 'package:bloc_demo_project/core/routes/routes.dart' show RouteNames;
@@ -22,7 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 
 class ProductListScreen extends StatefulWidget {
   final User user;

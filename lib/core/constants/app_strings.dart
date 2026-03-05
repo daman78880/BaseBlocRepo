@@ -4,10 +4,20 @@ class AppStrings {
   static const String loading = "Loading...";
 
   // Localization
-  // For use AppStrings.appName.getString(context);
-  static const Map<String, dynamic> EN = {appName: 'Demo Application'};
-  static const Map<String, dynamic> KM = {appName: 'KM Demo Application'};
-  static const Map<String, dynamic> JA = {appName: 'JA Demo Application'};
+  // For use: AppStrings.appName.getString(context);
+  static const String splashTitle = 'splashTitle';
+  static const Map<String, dynamic> EN = {
+    appName: 'Demo Application',
+    splashTitle: 'AIO',
+  };
+  static const Map<String, dynamic> KM = {
+    appName: 'KM Demo Application',
+    splashTitle: 'AIO', // Add Khmer translation if needed
+  };
+  static const Map<String, dynamic> JA = {
+    appName: 'JA Demo Application',
+    splashTitle: 'AIO', // Add Japanese translation if needed
+  };
 }
 
 // Error Strings
